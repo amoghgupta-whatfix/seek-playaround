@@ -213,3 +213,183 @@ form.reset();
 var year = $("#year");
 if (year) { year.textContent = String(new Date().getFullYear()); }
 })();
+
+/* ===== AI chat assistant =====
+Answers questions about me from a local knowledge base, so it works on a
+static host with no server and no API key. To use a real LLM instead, set
+AI_ENDPOINT to your own serverless function that holds the key server side.
+Never put an API key in this file - it is public. */
+(function () {
+"use strict";
+
+var AI_ENDPOINT = "";
+
+var KB = [
+{ k: ["who are you", "about you", "about yourself", "tell me about", "introduce", "bio", "background"],
+a: "I am a designer and front-end developer. I build fast, accessible interfaces with semantic HTML, modern CSS and vanilla JavaScript, and I care about the small details that make a product feel considered." },
+{ k: ["skill", "stack", "tech", "technolog", "language", "good at", "expertise", "tool"],
+a: "Core skills: semantic HTML, modern CSS (grid, flexbox, custom properties), vanilla JavaScript, responsive and accessible UI, design systems and performance work. The Skills section on this page shows the proficiency bars." },
+{ k: ["experience", "years", "career", "job", "worked", "senior", "employment"],
+a: "Around six years building web interfaces, from marketing sites through to product dashboards. The Journey section lays the timeline out year by year." },
+{ k: ["project", "work", "portfolio", "case stud", "built", "example"],
+a: "The Work section holds the project grid and you can filter it by Web, Design or AI. Each card covers the problem, what I built and the stack behind it." },
+{ k: ["hire", "available", "availabilit", "freelance", "capacity", "open to", "start"],
+a: "Yes, I take on a small number of freelance projects at a time so each one gets proper attention. Send the brief through the contact form and you will hear back within two working days." },
+{ k: ["rate", "price", "cost", "charge", "budget", "fee", "quote", "how much"],
+a: "Most projects land between 5k and 20k depending on scope. The contact form has a budget selector - pick the closest band and you will get a precise quote back." },
+{ k: ["contact", "reach", "email", "touch", "message", "hire you", "talk"],
+a: "Use the contact form at the bottom of this page, or email hello@example.com. The social handle is @anonymous." },
+{ k: ["location", "based", "where are", "timezone", "time zone", "remote", "country"],
+a: "I work remotely, Monday to Friday, with hours that overlap most of the European day and US mornings." },
+{ k: ["process", "how do you work", "workflow", "approach", "method"],
+a: "Four stages: discovery to pin down the real problem, wireframes and a design system, build in small reviewable slices, then launch with performance and accessibility checks. You see progress at every stage." },
+{ k: ["design", "figma", "prototype", "wireframe", "ui", "ux"],
+a: "I design as well as build, so nothing gets lost at handoff. Wireframes, design systems and prototypes live in Figma, and the same tokens come straight through into CSS custom properties." },
+{ k: ["accessib", "a11y", "wcag", "screen reader", "keyboard"],
+a: "Accessibility is part of the build rather than an audit at the end: semantic landmarks, keyboard reachable controls, visible focus rings, sensible contrast and properly labelled fields. This page is built that way." },
+{ k: ["performance", "speed", "fast", "lighthouse", "optimi", "bundle"],
+a: "No heavy framework unless a project genuinely needs one. This site is plain HTML, CSS and JavaScript with no build step and no third party runtime, which is why it loads instantly." },
+{ k: ["education", "study", "degree", "university", "college", "learn"],
+a: "Largely self taught, topped up with formal courses in interaction design and front-end architecture. I learn by shipping and by reading other people's source." },
+{ k: ["hobby", "hobbies", "free time", "outside work", "interest", "fun"],
+a: "Outside work: photography on film, long walks to find something worth shooting, mechanical keyboards, and rebuilding this portfolio far more often than necessary." },
+{ k: ["resume", "cv", "download"],
+a: "A PDF CV goes out on request - ask through the contact form and it will come straight back to you." },
+{ k: ["this site", "this website", "this page", "how was this", "source", "built with"],
+a: "This page is hand written HTML, CSS and vanilla JavaScript on GitHub Pages. The chat you are using now is part of it, running entirely in your browser." },
+{ k: ["thank", "thanks", "cheers", "appreciate"],
+a: "Happy to help. Anything else you would like to know?" },
+{ k: ["hi", "hello", "hey", "good morning", "good evening"],
+a: "Hello. Ask me about skills, experience, projects, process, availability, rates or how to get in touch." }
+];
+
+var FALLBACK = "I do not have that detail to hand. Try asking about skills, experience, projects, process, availability, rates or contact - or send the question through the contact form for a direct answer.";
+
+var CHIPS = ["What are your skills?", "How much experience?", "Available for work?", "What do you charge?", "How do I contact you?"];
+
+function localAnswer(q) {
+var text = " " + q.toLowerCase() + " ";
+var best = null;
+var bestScore = 0;
+for (var i = 0; i < KB.length; i++) {
+var score = 0;
+for (var j = 0; j < KB[i].k.length; j++) {
+var key = KB[i].k[j];
+if (text.indexOf(key) !== -1) { score += key.length; }
+}
+if (score > bestScore) { bestScore = score; best = KB[i]; }
+}
+return best ? best.a : FALLBACK;
+}
+
+function ask(q, done) {
+if (!AI_ENDPOINT) { done(localAnswer(q)); return; }
+fetch(AI_ENDPOINT, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ question: q })
+})
+.then(function (r) { return r.json(); })
+.then(function (d) { done(d && d.answer ? d.answer : localAnswer(q)); })
+.catch(function () { done(localAnswer(q)); });
+}
+
+var fab = document.createElement("button");
+fab.type = "button";
+fab.className = "chat-fab";
+fab.setAttribute("aria-expanded", "false");
+fab.innerHTML = "<span class='dot'></span> Ask me anything";
+
+var panel = document.createElement("div");
+panel.className = "chat-panel";
+panel.setAttribute("role", "dialog");
+panel.setAttribute("aria-label", "Chat assistant");
+panel.innerHTML = [
+"<div class='chat-head'>",
+"<div class='avatar'>AI</div>",
+"<div><h4>Ask about me</h4><p>Replies instantly, right in your browser</p></div>",
+"<button class='chat-close' type='button' aria-label='Close chat'>&#10005;</button>",
+"</div>",
+"<div class='chat-log' id='chatLog' aria-live='polite'></div>",
+"<div class='chat-chips' id='chatChips'></div>",
+"<form class='chat-form' id='chatForm'>",
+"<input id='chatInput' type='text' autocomplete='off' aria-label='Your question' placeholder='Ask about skills, projects, rates...'>",
+"<button type='submit' aria-label='Send'>&#8594;</button>",
+"</form>"
+].join("");
+
+document.body.appendChild(fab);
+document.body.appendChild(panel);
+
+var log = panel.querySelector("#chatLog");
+var chipBox = panel.querySelector("#chatChips");
+var form = panel.querySelector("#chatForm");
+var input = panel.querySelector("#chatInput");
+
+function add(text, who) {
+var el = document.createElement("div");
+el.className = "msg " + who;
+el.textContent = text;
+log.appendChild(el);
+log.scrollTop = log.scrollHeight;
+return el;
+}
+
+function showTyping() {
+var el = document.createElement("div");
+el.className = "msg bot typing";
+el.innerHTML = "<i></i><i></i><i></i>";
+log.appendChild(el);
+log.scrollTop = log.scrollHeight;
+return el;
+}
+
+function send(q) {
+if (!q) { return; }
+add(q, "me");
+input.value = "";
+var dots = showTyping();
+ask(q, function (answer) {
+setTimeout(function () {
+if (dots.parentNode) { dots.parentNode.removeChild(dots); }
+add(answer, "bot");
+}, 420);
+});
+}
+
+for (var c = 0; c < CHIPS.length; c++) {
+(function (label) {
+var b = document.createElement("button");
+b.type = "button";
+b.textContent = label;
+b.addEventListener("click", function () { send(label); });
+chipBox.appendChild(b);
+})(CHIPS[c]);
+}
+
+function openChat() {
+panel.classList.add("open");
+fab.setAttribute("aria-expanded", "true");
+if (!log.children.length) {
+add("Hi. I am a small assistant that knows this portfolio inside out. Ask me about skills, experience, projects, process, availability or rates.", "bot");
+}
+input.focus();
+}
+
+function closeChat() {
+panel.classList.remove("open");
+fab.setAttribute("aria-expanded", "false");
+}
+
+fab.addEventListener("click", function () {
+if (panel.classList.contains("open")) { closeChat(); } else { openChat(); }
+});
+panel.querySelector(".chat-close").addEventListener("click", closeChat);
+form.addEventListener("submit", function (e) {
+e.preventDefault();
+send(input.value.trim());
+});
+document.addEventListener("keydown", function (e) {
+if (e.key === "Escape" && panel.classList.contains("open")) { closeChat(); }
+});
+})();
