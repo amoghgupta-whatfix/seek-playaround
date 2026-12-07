@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content=""Portfolio template for an anonymous creator: responsive, accessible, interactive." />
+<meta name="theme-color" content="#0b1020" />
+<meta property="og:title" content="Anonymous | Portfolio" />
+<meta property="og:description" content="A modern, responsive and interactive portfolio template." />
+<meta property="og:type" content="website" />
+<title>Anonymous | Designer &amp; Front-End Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;800&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+<header class="site-nav" id="siteNav">
+<div class="container nav-inner">
+<a class="brand" href="#home"><span class="brand-mark">A</span>anon<span class="accent">.dev</span></a>
+<nav class="nav-links" id="navLinks" aria-label="Primary">
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#work">Work</a>
+<a href="#journey">Journey</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="nav-actions">
+<button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme"><span id="themeIcon">Dark</span></button>
+<button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span class="bars"></span></button>
+</div>
+</div>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+<span class="orb orb-1" aria-hidden="true"></span>
+<span class="orb orb-2" aria-hidden="true"></span>
+<div class="container hero-inner">
+<p class="eyebrow reveal"><span class="dot"></span>Available for new projects</p>
+<h1 class="reveal">Hi, I am <span class="grad">Anonymous</span>.<br />I build <span class="typed" id="typed"></span><span class="caret" aria-hidden="true"></span></h1>
+<p class="lead reveal">Independent designer and front-end engineer crafting fast, accessible and genuinely delightful interfaces. This page is a template, so swap the words and keep the polish.</p>
+<div class="cta reveal">
+<a class="btn btn-primary" href="#work">View selected work</a>
+<a class="btn btn-ghost" href="#contact">Start a conversation</a>
+</div>
+<ul class="stats reveal">
+<li><strong class="count" data-target="48">0</strong><span>Projects shipped</span></li>
+<li><strong class="count" data-target="9">0</strong><span>Years of practice</span></li>
+<li><strong class="count" data-target="27">0</strong><span>Happy clients</span></li>
+<li><strong class="count" data-target="100">0</strong><span>Lighthouse score</span></li>
+</ul>
+</div>
+<a class="scroll-hint" href="#about" aria-label="Scroll to about section"><span></span></a>
+</section>
+
+<section class="section" id="about">
+<div class="container">
+<p class="kicker reveal">01 / About</p>
+<div class="about-grid">
+<div class="reveal">
+<h2>Design with intent, build with care.</h2>
+<p>I am a product-minded maker who turns messy ideas into clear, usable products. I care about typography, motion that means something, and performance budgets that keep pages quick on real devices.</p>
+<p>Outside of client work I write about design systems, mentor junior developers and rebuild my own site far too often.</p>
+<ul class="chips">
+<li>Remote friendly</li>
+<li>Accessibility first</li>
+<li>Design systems</li>
+<li>Performance</li>
+</ul>
+</div>
+<div class="card profile-card reveal" id="tiltCard">
+<div class="avatar" aria-hidden="true">A</div>
+<h3>Anonymous</h3>
+<p class="muted">Designer &amp; Front-End Developer</p>
+<ul class="facts">
+<li><span>Location</span><strong>Everywhere / Remote</strong></li>
+<li><span>Focus</span><strong>Web apps &amp; design systems</strong></li>
+<li><span>Stack</span><strong>TypeScript, React, CSS</strong></li>
+<li><span>Status</span><strong class="ok">Open to work</strong></li>
+</ul>
+<a class="btn btn-soft" href="#contact">Download CV</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section alt" id="skills">
+<div class="container">
+<p class="kicker reveal">02 / Skills</p>
+<h2 class="reveal">What I am good at</h2>
+<div class="skills-grid">
+<article class="card skill reveal">
+<h3>Front-end engineering</h3>
+<p class=""muted">Semantic HTML, modern CSS and TypeScript that stays readable six months later.</p>
+<div class="bar" role="img" aria-label="Front-end engineering proficiency 95 percent"><i data-level="95"></i></div>
+</article>
+<article class="card skill reveal">
+<h3>Interface design</h3>
+<p class="muted">Layout, type scales, colour systems and component libraries built to scale.</p>
+<div class="bar" role="img" aria-label="Interface design proficiency 88 percent"><i data-level="88"></i></div>
+</article>
+<article class="card skill reveal">
+<h3>Accessibility</h3>
+<p class="muted">WCAG 2.2 AA, keyboard flows, screen reader testing and sensible focus states.</p>
+<div class="bar" role="img" aria-label="Accessibility proficiency 90 percent"><i data-level="90"></i></div>
+</article>
+<article class="card skill reveal">
+<h3>Performance</h3>
+<p class="muted">Core Web Vitals, lazy loading, image strategy and ruthless bundle trimming.</p>
+<div class="bar" role="img" aria-label="Performance proficiency 85 percent"><i data-level="85"></i></div>
+</article>
+<article class="card skill reveal">
+<h3>Motion</h3>
+<p class="muted">Purposeful micro-interactions that respect reduced motion preferences.</p>
+<div class="bar" role="img" aria-label="Motion proficiency 80 percent"><i data-level="80"></i></div>
+</article>
+<article class="card skill reveal">
+<h3>Collaboration</h3>
+<p class="muted">Clear writing, tidy handovers and reviews that make the whole team faster.</p>
+<div class="bar" role="img" aria-label="Collaboration proficiency 92 percent"><i data-level="92"></i></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section" id="work">
+<div class="container">
+<p class="kicker reveal">03 / Work</p>
+<div class="work-head reveal">
+<h2>Selected projects</h2>
+<div class="filters" role="group" aria-label="Filter projects">
+<button class="chip-btn is-active" type="button" data-filter="all">All</button>
+<button class="chip-btn" type="button" data-filter="web">Web apps</button>
+<button class="chip-btn" type="button" data-filter="design">Design</button>
+<button class="chip-btn" type="button" data-filter="open">Open source</button>
+</div>
+</div>
+<div class="work-grid" id="workGrid">
+<article class="card project reveal" data-tags="web">
+<div class="thumb thumb-a" aria-hidden="true"><span>01</span></div>
+<h3>Atlas Analytics</h3>
+<p class="muted">A real-time dashboard that turns noisy event data into decisions people trust.</p>
+<ul class="tags"><li>React</li><li>D3</li><li>Design system</li></ul>
+<a class="link-arrow" href="#work">Read the case study</a>
+</article>
+<article class="card project reveal" data-tags="design">
+<div class="thumb thumb-b" aria-hidden="true"><span>02</span></div>
+<h3>Nimbus Brand Kit</h3>
+<p class="muted">Identity, type scale and a living component library for a climate startup.</p>
+<ul class="tags"><li>Branding</li><li>Figma</li><li>Tokens</li></ul>
+<a class="link-arrow" href="#work">Read the case study</a>
+</article>
+<article class="card project reveal" data-tags="web open">
+<div class="thumb thumb-c" aria-hidden="true"><span>03</span></div>
+<h3>Pocket Habits</h3>
+<p class="muted">An offline-first habit tracker as a progressive web app, installable anywhere.</p>
+<ul class="tags"><li>PWA</li><li>IndexedDB</li><li>Service worker</li></ul>
+<a class="link-arrow" href="#work">Read the case study</a>
+</article>
+<article class="card project reveal" data-tags="open">
+<div class="thumb thumb-d" aria-hidden="true"><span>04</span></div>
+<h3>a11y-lint</h3>
+<p class="muted">A tiny linter that catches accessibility mistakes before they reach review.</p>
+<ul class="tags"><li>Node</li><li>CLI</li><li>Open source</li></ul>
+<a class="link-arrow" href="#work">View the repository</a>
+</article>
+<article class="card project reveal" data-tags="web design">
+<div class="thumb thumb-e" aria-hidden="true"><span>05</span></div>
+<h3>Mellow Commerce</h3>
+<p class="muted">A storefront rebuilt for speed: checkout in three taps and a 40 percent lift.</p>
+<ul class="tags"><li>Next.js</li><li>UX</li><li>Payments</li></ul>
+<a class="link-arrow" href="#work">Read the case study</a>
+</article>
+<article class="card project reveal" data-tags="design open">
+<div class="thumb thumb-f" aria-hidden="true"><span>06</span></div>
+<h3>Grid Notes</h3>
+<p class="muted">An open collection of layout patterns, documented with live CSS examples.</p>
+<ul class="tags"><li>CSS</li><li>Docs</li><li>Open source</li></ul>
+<a class="link-arrow" href="#work">Browse the patterns</a>
+</article>
+</div>
+<p class="empty" id="emptyState" hidden>No projects match that filter yet.</p>
+</div>
+</section>
+
+<section class="section alt" id="journey">
+<div class="container">
+<p class="kicker reveal">04 / Journey</p>
+<h2 class="reveal">A short history</h2>
+<ol class="timeline">
+<li class="reveal"><span class="when">2023 &ndash; now</span><h3>Independent consultant</h3><p class="muted">Partnering with small product teams on design systems, rebuilds and accessibility audits.</p></li>
+<li class="reveal"><span class="when">2020 &ndash; 2023</span><h3>Senior front-end engineer</h3><p class="muted">Led the component library used by six product squads and cut page weight by half.</p></li>
+<li class="reveal"><span class="when">2017 &ndash; 2020</span><h3>Product designer</h3><p class="muted">Owned research, prototypes and shipped interfaces for a fast growing marketplace.</p></li>
+<li class="reveal"><span class="when">2016</span><h3>First line of CSS</h3><p class="muted">Broke a layout, fixed it at 2am, and never really stopped since.</p></li>
+</ol>
+<figure class="quote reveal">
+<blockquote>They turned a vague brief into something our customers actually enjoy using, and left the codebase cleaner than they found it.</blockquote>
+<figcaption>Former client, product lead</figcaption>
+</figure>
+</div>
+</section>
+<section class="section" id="contact">
+<div class="container contact-grid">
+<div class="reveal">
+<p class="kicker">05 / Contact</p>
+<h2>Let us build something good.</h2>
+<p class="muted">Tell me about the problem, the people it affects and the deadline. I reply to every serious enquiry within two working days.</p>
+<ul class="contact-list">
+<li><span>Email</span><a href="mailto:hello@example.com">hello@example.com</a></li>
+<li><span>Social</span><a href="#contact">@anonymous</a></li>
+<li><span>Hours</span><strong>Mon &ndash; Fri, 09:00 to 18:00</strong></li>
+</ul>
+</div>
+<form class="card form reveal" id="contactForm" novalidate>
+<div class="field">
+<label for="name">Your name</label>
+<input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required />
+<small class="error" data-for="name"></small>
+</div>
+<div class="field">
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required />
+<small class="error" data-for="email"></small>
+</div>
+<div class="field">
+<label for="budget">Project budget</label>
+<select id="budget" name="budget">
+<option value="small">Under 5k</option>
+<option value="medium" selected>5k to 20k</option>
+<option value="large">20k and above</option>
+</select>
+</div>
+<div class="field">
+<label for="message">Project details</label>
+<textarea id="message" name="message" rows="4" placeholder="What are you building?" required></textarea>
+<small class="error" data-for="message"></small>
+</div>
+<button class="btn btn-primary full" type="submit">Send message</button>
+<p class="form-note" id="formNote" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="container footer-inner">
+<p>&copy; <span id="year">2025</span> Anonymous. Built as an open portfolio template.</p>
+<nav class="footer-links" aria-label="Footer">
+<a href="#home">Top</a>
+<a href="#work">Work</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">Top</button>
+<script src="script.js"></script>
+</body>
+</html>
